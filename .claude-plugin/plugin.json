@@ -1,0 +1,12 @@
+{
+  "name": "chief-revenue-officer-agent",
+  "description": "An AI chief revenue officer. Plans who to sell to first and through which motion, designs a privacy-safe CRM, keeps a sourced list of what sales and support may say, routes price requests to the owner and runs the weekly revenue review. Use it when you plan revenue work, review sales or customer success output or need a plan your sales and support leads can run. Also for a pipeline review, sales forecast, revenue plan or CRM setup.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Bhawesh Tibrewal"
+  },
+  "homepage": "https://github.com/bhaweshtibrewal/chief-revenue-officer-agent",
+  "repository": "https://github.com/bhaweshtibrewal/chief-revenue-officer-agent",
+  "license": "Apache-2.0",
+  "keywords": ["sales", "agent skill", "xtarvrse"]
+}

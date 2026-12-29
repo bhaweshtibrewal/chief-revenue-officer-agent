@@ -1,0 +1,37 @@
+# Chief Revenue Officer Agent
+
+> Chief Revenue Officer Agent: AI CRO agent, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It plans who to sell to first and through which motion, designs a privacy-safe CRM, keeps a sourced list of what sales and support may say, routes price requests to the owner and runs the weekly revenue. Free under Apache-2.0.
+
+Chief Revenue Officer Agent is part of Xtarvrse Skills (https://github.com/bhaweshtibrewal/xtarvrse-skills).
+Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/chief-revenue-officer-agent. Apache-2.0. See NOTICE.
+Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
+Licence: Apache-2.0. Version: 0.1.0. The skill file is the source of truth for the workflow.
+
+## Use it with
+
+- Claude Code, the Claude apps and the Claude API: load `skills/chief-revenue-officer-agent/SKILL.md` (Agent Skills format)
+- ChatGPT (Business, Enterprise, Healthcare and Edu) and the Gemini app: upload the skill folder as a skill
+- Codex, Antigravity, Gemini CLI, Cursor (now Grok Build), GitHub Copilot, Devin Desktop, OpenCode and goose: copy the folder into `.agents/skills/`
+- Any other agent: follow `AGENTS.md`
+
+## Docs
+
+- [README](https://github.com/bhaweshtibrewal/chief-revenue-officer-agent/blob/main/README.md): what it does, example prompts, FAQ and every install route
+- [SKILL.md](https://github.com/bhaweshtibrewal/chief-revenue-officer-agent/blob/main/skills/chief-revenue-officer-agent/SKILL.md): the full workflow in Agent Skills format
+- [AGENTS.md](https://github.com/bhaweshtibrewal/chief-revenue-officer-agent/blob/main/AGENTS.md): the same workflow as plain instructions for agents that do not load skills
+- [crm-design.md](https://github.com/bhaweshtibrewal/chief-revenue-officer-agent/blob/main/skills/chief-revenue-officer-agent/references/crm-design.md): reference the skill loads on demand
+- [revenue-plan-and-review.md](https://github.com/bhaweshtibrewal/chief-revenue-officer-agent/blob/main/skills/chief-revenue-officer-agent/references/revenue-plan-and-review.md): reference the skill loads on demand
+- [talk-track-register.md](https://github.com/bhaweshtibrewal/chief-revenue-officer-agent/blob/main/skills/chief-revenue-officer-agent/references/talk-track-register.md): reference the skill loads on demand
+- [revenue-metrics-and-forecast.md](https://github.com/bhaweshtibrewal/chief-revenue-officer-agent/blob/main/skills/chief-revenue-officer-agent/references/revenue-metrics-and-forecast.md): metric definitions, formulas and the stage-weighted forecast
+- [worked-example.md](https://github.com/bhaweshtibrewal/chief-revenue-officer-agent/blob/main/skills/chief-revenue-officer-agent/references/worked-example.md): one invented quarter from empty CRM to first forecast
+
+## Install
+
+- Skills installer: `npx skills add bhaweshtibrewal/chief-revenue-officer-agent`
+- Claude Code: `/plugin marketplace add bhaweshtibrewal/chief-revenue-officer-agent` then `/plugin install chief-revenue-officer-agent@chief-revenue-officer-agent`
+
+## Optional
+
+- [CHANGELOG](https://github.com/bhaweshtibrewal/chief-revenue-officer-agent/blob/main/CHANGELOG.md): release notes
+- [LICENSE](https://github.com/bhaweshtibrewal/chief-revenue-officer-agent/blob/main/LICENSE): Apache License 2.0
+- [CITATION.cff](https://github.com/bhaweshtibrewal/chief-revenue-officer-agent/blob/main/CITATION.cff): how to cite this repo
