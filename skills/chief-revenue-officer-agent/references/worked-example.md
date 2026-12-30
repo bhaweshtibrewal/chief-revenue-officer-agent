@@ -24,7 +24,7 @@ The forecast turns on.
 ```text
 Conversion trial -> terms: 3 of 7 this week (last 4 weeks: 2 of 6, 1 of 5, 3 of 8, 2 of 6)
 Forecast: commit 18,000 (last week 22,000). Down 4,000: deal D moved to next quarter, buyer's budget review.
-Best case 26,400 (last week 25,000). Up 1,400: deal E started a trial.
+Best case 26,400 (last week 25,000). Up 1,400: deal E's trial adds 5,400, deal D takes 4,000 out.
 ```
 
 ## A review that came back
