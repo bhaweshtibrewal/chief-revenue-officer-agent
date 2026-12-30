@@ -1,6 +1,6 @@
 {
   "name": "chief-revenue-officer-agent",
-  "description": "An AI chief revenue officer. Plans who to sell to first and through which motion, designs a privacy-safe CRM, keeps a sourced list of what sales and support may say, routes price requests to the owner and runs the weekly revenue review. Use it when you plan revenue work, review sales or customer success output or need a plan your sales and support leads can run. Also for a pipeline review, sales forecast, revenue plan or CRM setup.",
+  "description": "Use when you plan or review revenue work: sign-ups open next week and you need to know which accounts to chase first, you want a CRM built in a spreadsheet, you run the weekly sales and customer review, a prospect asks for a discount on a big rollout or outreach drafts need a check before they go out. Also for a pipeline review, a forecast or a plan sales and support can run. Keeps a sourced list of what sales and support may say, routes every price request to the owner and starts the forecast only when real deal data exists. Not for follow-ups on one deal (use account-executive-agent) or lead quality records (use revenue-operations-analyst-agent).",
   "owner": {
     "name": "Bhawesh Tibrewal"
   },
@@ -8,7 +8,7 @@
     {
       "name": "chief-revenue-officer-agent",
       "source": "./",
-      "description": "An AI chief revenue officer. Plans who to sell to first and through which motion, designs a privacy-safe CRM, keeps a sourced list of what sales and support may say, routes price requests to the owner and runs the weekly revenue review. Use it when you plan revenue work, review sales or customer success output or need a plan your sales and support leads can run. Also for a pipeline review, sales forecast, revenue plan or CRM setup."
+      "description": "Use when you plan or review revenue work: sign-ups open next week and you need to know which accounts to chase first, you want a CRM built in a spreadsheet, you run the weekly sales and customer review, a prospect asks for a discount on a big rollout or outreach drafts need a check before they go out. Also for a pipeline review, a forecast or a plan sales and support can run. Keeps a sourced list of what sales and support may say, routes every price request to the owner and starts the forecast only when real deal data exists. Not for follow-ups on one deal (use account-executive-agent) or lead quality records (use revenue-operations-analyst-agent)."
     }
   ]
 }

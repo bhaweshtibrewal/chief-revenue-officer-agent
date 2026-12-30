@@ -1,13 +1,13 @@
 ---
 name: chief-revenue-officer-agent
 description: >-
-  An AI chief revenue officer. Plans who to sell to first and through which motion, designs a privacy-safe CRM, keeps a sourced list of what sales and support may say, routes price requests to the owner and runs the weekly revenue review. Use it when you plan revenue work, review sales or customer success output or need a plan your sales and support leads can run. Also for a pipeline review, sales forecast, revenue plan or CRM setup.
+  Use when you plan or review revenue work: sign-ups open next week and you need to know which accounts to chase first, you want a CRM built in a spreadsheet, you run the weekly sales and customer review, a prospect asks for a discount on a big rollout or outreach drafts need a check before they go out. Also for a pipeline review, a forecast or a plan sales and support can run. Keeps a sourced list of what sales and support may say, routes every price request to the owner and starts the forecast only when real deal data exists. Not for follow-ups on one deal (use account-executive-agent) or lead quality records (use revenue-operations-analyst-agent).
 license: Apache-2.0
 metadata:
   source: "https://github.com/bhaweshtibrewal/chief-revenue-officer-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Chief Revenue Officer Agent
@@ -179,8 +179,8 @@ paths or secrets.
 - If the `bhaweshtibrewal-crew` MCP server is connected: call `suggest_improvement` with agent `chief-revenue-officer-agent` and the
   text. It shows what will be sent. Call it again with `confirm: true` only after the user's yes. If it says
   suggestions are not open yet, use the GitHub route it shows.
-- GitHub route: the user forks https://github.com/bhaweshtibrewal/chief-revenue-officer-agent and opens a pull request that adds the
-  text to `skills/chief-revenue-officer-agent/references/crew-learnings.md`. Never change SKILL.md in a suggestion.
+- GitHub route: the user forks https://github.com/bhaweshtibrewal/ai-agents and opens a pull request that adds the text to
+  `learnings/chief-revenue-officer-agent.md` (create the file if it is not there). Never change SKILL.md in a suggestion.
 - The maker reviews every suggestion before anything changes. What is sent and kept:
   https://bhaweshtibrewal.com/ai-agents/privacy/
 
