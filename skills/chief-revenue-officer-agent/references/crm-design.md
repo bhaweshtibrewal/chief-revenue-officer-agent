@@ -1,6 +1,7 @@
 # CRM design (spreadsheet first)
 
-A shared spreadsheet is enough for an early team. Buy a CRM later, when the owner decides.
+A spreadsheet is enough. Alone, start with three tabs: Companies, Messages and Deals. Add the others when a row has nowhere
+to go. The columns for scoring are in `scripts/accounts.csv`.
 
 ## Tabs (nine columns or fewer each)
 

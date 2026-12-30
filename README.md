@@ -11,7 +11,7 @@
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
-<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.4.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/chief-revenue-officer-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
+<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.5.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/chief-revenue-officer-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
@@ -22,6 +22,20 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 **Chief Revenue Officer Agent** is a free, open-source AI agent skill. It plans revenue motions and a privacy-safe CRM, keeps a sourced talk track register and reviews sales and support work without ever quoting a price. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
 ## What it does
+
+**Which ten accounts do you write to this week?** Put them in a table with five yes-or-no signals and run one file:
+
+```text
+$ python3 scripts/first_accounts.py scripts/accounts.csv --today 2026-04-03
+WRITE TO THESE THIS WEEK (3 of 10 places)
+  1. AG-01  12 points: came to you, opened a second office 14 days ago, has the problem, can pay alone
+...
+ANSWER ONE QUESTION FIRST (they may belong in the list)
+     AG-05  6 points now, up to 10: can this person pay without asking anybody?
+```
+
+It tells you which single fact to look up, leaves places empty when nobody deserves them and after 20 contacts shows
+which signals went with a reply in your own list. Run it inside `skills/chief-revenue-officer-agent/`.
 
 <h3>No forecast until there is data</h3>
 
@@ -52,16 +66,17 @@ Every change in the forecast names the deal and the reason behind it.
 <details>
 <summary><b>Everything it does, in full</b></summary>
 
-The Chief Revenue Officer agent runs revenue as one system across sales and customer success.
+The Chief Revenue Officer agent runs revenue for a founder with no sales team, and for a small team too.
 
-1. **State check.** What is true today: sign-up, payments, pricing, proven integrations.
-2. **Talk track register.** Every sentence sales and support may say, with its source and the condition that keeps it true.
-3. **Revenue plan.** Motions, owners, first steps and the decisions the owner must take.
-4. **CRM design.** A spreadsheet CRM with clear stages and strict privacy rules.
-5. **Plans and reviews.** Tasks for the sales and customer success leads, then a review of what they return.
-6. **Revenue metrics and forecast.** Coverage, stage conversion, win rate, cycle length and churn with formulas, plus a commit, best case and pipeline forecast. A deal with no next step counts as zero.
-7. **First 90 days.** With an empty CRM it sets activity measures, not a revenue target.
-8. **Weekly review.** Conversion by stage against the last four weeks, the forecast move with its why, support clocks and feedback.
+1. **First accounts.** Five signals with points, a cut-off, a week for one person and a script that ranks the list.
+2. **State check.** What is true today: sign-up, payments, pricing, proven integrations.
+3. **Talk track register.** Every sentence sales and support may say, with its source and the condition that keeps it true.
+4. **Revenue plan, with a team.** Motions, owners, first steps and the decisions the owner must take.
+5. **CRM design.** A spreadsheet CRM with clear stages and strict privacy rules.
+6. **Plans and reviews.** Tasks for the sales and customer success leads, then a review of what they return.
+7. **Revenue metrics and forecast.** Coverage, stage conversion, win rate, cycle length and churn with formulas, plus a commit, best case and pipeline forecast. A deal with no next step counts as zero.
+8. **First 90 days.** With an empty CRM it sets activity measures, not a revenue target.
+9. **Weekly review.** Conversion by stage against the last four weeks, the forecast move with its why, support clocks and feedback.
 
 It writes Markdown files in your project. It never sends a message or quotes a price.
 
@@ -96,28 +111,27 @@ Setup lines for other clients are in the [MCP server README](https://github.com/
 
 ## First run
 
-On first use in a project the skill sets itself up. It reads `.crew/profile.md` (shared by every crew member) and
-`.crew/chief-revenue-officer-agent.md`, or detects what it can from your project and asks at most 5 short questions with suggested
-defaults. It checks whether sign-up and buying are open and where inbound signals arrive, then asks who approves discounts. Skip any question, or say "reconfigure" later. No secrets are stored, only environment
-variable names.
+You get a first result from what you paste, before any question. Then the skill reads `.crew/profile.md` (shared by every
+crew member) and `.crew/chief-revenue-officer-agent.md` if they exist, asks at most 3 short questions with defaults and offers to save the
+answers. They are how many first messages you can write in a week, where your leads arrive and which number you count. Skip any question, or say "reconfigure" later. No secrets are stored, only
+environment variable names.
 
 ## How it works
 
-1. The skill is one folder: `skills/chief-revenue-officer-agent/SKILL.md` plus 5 reference files that load only when a step needs them.
+1. The skill is one folder: `skills/chief-revenue-officer-agent/SKILL.md` plus 6 reference files that load only when a step needs them.
 2. The agent loads it when a request matches the skill's description, or when it is asked for by name.
 3. It follows the written workflow step by step and asks only for what is missing.
-4. The skill is plain Markdown: no binary, no background process and no account.
+4. The skill is Markdown and one small Python script (standard library, no network): no binary, no background process and no account.
 
 ## Rules it follows
 
 From `SKILL.md`, word for word:
 
-- Work in short, plain sentences.
-- Ask only what you need. If the user gave enough, go ahead and say what you assumed.
 - Never invent facts, numbers, customers, logos or quotes.
 - Plan and review. Never send, post or call. A person sends every message after reading it.
-- Pricing, discounts and usage caps are the owner's call. Log the ask and pass it on.
 - Every product sentence a buyer hears must be true today and carry its source.
+- No price or discount the founder has not written down. One deal's price talk belongs to the Account Executive Agent.
+- No target without a baseline. No forecast under ten closed deals.
 
 </details>
 
@@ -269,6 +283,8 @@ Installer commands change between versions. If one fails, check it against your 
 skills/chief-revenue-officer-agent/SKILL.md          the workflow (Agent Skills format)
 skills/chief-revenue-officer-agent/references/       playbooks, templates and checklists
 AGENTS.md                         the same workflow for other agents
+skills/chief-revenue-officer-agent/scripts/   the script the skill runs, with sample data beside it
+tests/                            plain-assert tests (python3 tests/run_all.py)
 tools/check_repo.py               lint: leaks, ids, contact details, house style
 .claude-plugin/plugin.json        plugin manifest
 .claude-plugin/marketplace.json   single-plugin marketplace
@@ -286,6 +302,7 @@ CITATION.cff                      how to cite this repo
 export CHECK_BANNED_WORDS=path/to/banned-words.txt   # your own private list, one word per line, never committed
 python3 tools/check_repo.py --generic   # --generic: the video-study checks (post ids, view counts, captions) are off
 gitleaks detect --source .
+python3 tests/run_all.py   # the tests: standard library only, no network
 pip install skills-ref && agentskills validate skills/chief-revenue-officer-agent   # the skills-ref package installs agentskills
 ```
 

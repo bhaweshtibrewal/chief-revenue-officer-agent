@@ -5,7 +5,7 @@
 Chief Revenue Officer Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/chief-revenue-officer-agent. Apache-2.0. See NOTICE.
 Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
-Licence: Apache-2.0. Version: 0.4.0. The skill file is the source of truth for the workflow.
+Licence: Apache-2.0. Version: 0.5.0. The skill file is the source of truth for the workflow.
 
 ## Use it with
 
@@ -22,6 +22,8 @@ Licence: Apache-2.0. Version: 0.4.0. The skill file is the source of truth for t
 - [crm-design.md](https://github.com/bhaweshtibrewal/chief-revenue-officer-agent/blob/main/skills/chief-revenue-officer-agent/references/crm-design.md): reference the skill loads on demand
 - [revenue-plan-and-review.md](https://github.com/bhaweshtibrewal/chief-revenue-officer-agent/blob/main/skills/chief-revenue-officer-agent/references/revenue-plan-and-review.md): reference the skill loads on demand
 - [talk-track-register.md](https://github.com/bhaweshtibrewal/chief-revenue-officer-agent/blob/main/skills/chief-revenue-officer-agent/references/talk-track-register.md): reference the skill loads on demand
+- [first-accounts.md](https://github.com/bhaweshtibrewal/chief-revenue-officer-agent/blob/main/skills/chief-revenue-officer-agent/references/first-accounts.md): reference the skill loads on demand
+- [first_accounts.py](https://github.com/bhaweshtibrewal/chief-revenue-officer-agent/blob/main/skills/chief-revenue-officer-agent/scripts/first_accounts.py): standard-library script the skill runs
 - [revenue-metrics-and-forecast.md](https://github.com/bhaweshtibrewal/chief-revenue-officer-agent/blob/main/skills/chief-revenue-officer-agent/references/revenue-metrics-and-forecast.md): metric definitions, formulas and the stage-weighted forecast
 - [worked-example.md](https://github.com/bhaweshtibrewal/chief-revenue-officer-agent/blob/main/skills/chief-revenue-officer-agent/references/worked-example.md): one invented quarter from empty CRM to first forecast
 

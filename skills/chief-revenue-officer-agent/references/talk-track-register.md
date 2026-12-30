@@ -1,7 +1,7 @@
 # Talk track register
 
-The register is the single list of product sentences sales and support may say. Marketing's claims list is the source.
-The register adds the condition that makes each line safe in a live conversation.
+One list of product sentences you may say, each with the condition that makes it true today. If somebody keeps an approved
+claims list, that list is the source.
 
 ## State check (run before any buyer-facing task)
 

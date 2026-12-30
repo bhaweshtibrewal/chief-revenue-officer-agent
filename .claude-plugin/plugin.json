@@ -1,7 +1,7 @@
 {
   "name": "chief-revenue-officer-agent",
-  "description": "Use when you plan or review revenue work: sign-ups open next week and you need to know which accounts to chase first, you want a CRM built in a spreadsheet, you run the weekly sales and customer review, a prospect asks for a discount on a big rollout or outreach drafts need a check before they go out. Also for a pipeline review, a forecast or a plan sales and support can run. Keeps a sourced list of what sales and support may say, routes every price request to the owner and starts the forecast only when real deal data exists. Not for follow-ups on one deal (use account-executive-agent) or lead quality records (use revenue-operations-analyst-agent).",
-  "version": "0.4.0",
+  "description": "Use when you plan or review revenue work: sign-ups open next week and you need to know which accounts to chase first, you want a list of leads scored, you want a CRM built in a spreadsheet, you run the weekly sales and customer review, a prospect asks for a discount on a big rollout or outreach drafts need a check before they go out. Also for a pipeline review, a forecast or a plan sales and support can run. Scores your first 50 accounts, keeps a sourced list of what you may say and starts the forecast only when real deal data exists. Works for a founder with no sales team. Not for follow-ups on one deal (use account-executive-agent) or lead quality records (use revenue-operations-analyst-agent).",
+  "version": "0.5.0",
   "author": {
     "name": "Bhawesh Tibrewal"
   },

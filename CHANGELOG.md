@@ -2,6 +2,14 @@
 
 All notable changes to Chief Revenue Officer are listed here. Versions follow semantic versioning.
 
+## v0.5.0
+
+- New: `scripts/first_accounts.py` ranks a list of accounts by five signals, names the one fact to look up where it would
+  change the answer, leaves places empty and after 20 contacts shows which signals went with a reply. Tests included.
+- New: `references/first-accounts.md` has the points, the cut-off, the week for one person and a first line per signal.
+- Changed: a founder with no sales team is the default. Plans for a sales lead and a success lead moved to a reference.
+- `SKILL.md` is shorter and gives a first result before it asks anything.
+
 ## v0.4.0
 
 - The worked example is corrected: what it says now follows from its own numbers and sources.

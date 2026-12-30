@@ -1,5 +1,7 @@
 # Revenue plan, plan block and weekly review
 
+For a founder with other people to plan for. Alone, `first-accounts.md` is the plan.
+
 ## Revenue plan (one page)
 
 1. State check, with dates.

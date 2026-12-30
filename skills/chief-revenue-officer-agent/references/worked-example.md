@@ -1,7 +1,33 @@
 # Worked example (invented)
 
-A 10-person company sells a reporting tool to small agencies. The CRM is a new spreadsheet. Every number below is
-invented.
+A founder with no sales team sells a reporting tool to small agencies. The CRM is a new spreadsheet. Every number below
+is invented.
+
+## 3 April: the first list
+
+Ten agencies are in `scripts/accounts.csv`. The founder wants to start with AG-06, the only name everybody knows.
+
+```text
+$ python3 scripts/first_accounts.py scripts/accounts.csv --today 2026-04-03
+WRITE TO THESE THIS WEEK (3 of 10 places)
+  1. AG-01  12 points: came to you, opened a second office 14 days ago, has the problem, can pay alone
+  2. AG-02  10 points: hired a first analyst 9 days ago, has the problem, can pay alone, somebody can introduce you
+  3. AG-03  7 points: came to you, has the problem
+     Leave the other 7 places empty. Find better accounts, do not go below 7.
+
+ANSWER ONE QUESTION FIRST (they may belong in the list)
+     AG-05  6 points now, up to 10: can this person pay without asking anybody?
+     AG-07  7 points now, up to 10: do they have the problem today?
+
+NOT NOW, under the cut-off with nothing left to find out
+     AG-04 (6), AG-06 (3)
+```
+
+Shortened. AG-06 has 3 points: nothing just happened there, nobody can introduce the founder and the contact cannot pay
+alone. AG-05 looked like a no and needs one look at a team page: their report person left 24 days ago. The founder looks up
+the two facts, writes the messages and spends the rest of the week finding better accounts.
+
+First line for AG-01: "You signed up the week after you opened the second office. Which report got harder with two?"
 
 ## Month 1: no data
 
