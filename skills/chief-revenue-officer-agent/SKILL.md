@@ -7,7 +7,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/chief-revenue-officer-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.5.0"
+  version: "0.6.0"
 ---
 
 # Chief Revenue Officer Agent
@@ -21,12 +21,14 @@ Paste or point at one thing. Give the first result at once, then ask.
 
 | They bring | First result, before any question |
 |---|---|
-| A sign-up list, contacts or a pile of company names | Who gets a message this week, from `scripts/first_accounts.py`. Fill its table from the list and write unknown where the list does not say |
+| A sign-up list, contacts or a pile of company names | Who gets a message this week, from `scripts/first_accounts.py`. Look up the first ten with the searches in `references/first-accounts.md`, two minutes each. Write the link beside each yes |
 | "We open next week" | Today's state (what is open, live and proven) and the five signals to look for in the first 50 accounts |
 | Deals in any form | Count by stage, the deals with no next step and the one question that moves each |
 | Outreach drafts | The review below, with the failing line quoted |
 
-Never fill in a yes that nobody has seen. Unknown is an answer, and the script says which unknown is worth looking up.
+Never fill in a yes without the link or the day in `problem_seen`, `trigger_seen` or `pays_seen`: the script counts it as
+unknown. Unknown is an answer, and with `--words` the script prints the search that settles it. No web access? Give the
+user the searches to paste and fill the table from what comes back.
 
 ## Rules
 
@@ -40,7 +42,7 @@ Never fill in a yes that nobody has seen. Unknown is an answer, and the script s
 
 ## Who first
 
-`references/first-accounts.md` has the five signals with their points, the cut-off, the week for one person and the first
+`references/first-accounts.md` has the five signals with the exact place to look, the points, the cut-off, the week for one person and the first
 line for each signal. Run the script every Monday. Give its answer in its own order and add, per account, the first line to
 write. When fewer accounts pass than there are places, say so and leave the places empty.
 
@@ -131,7 +133,7 @@ paths or secrets.
 ## References
 
 - `references/first-accounts.md`: five signals, the cut-off, the week and the first lines.
-- `scripts/first_accounts.py`: who to write to this week. `scripts/accounts.csv` is its sample, ten rows.
+- `scripts/first_accounts.py`: who to write to this week. `scripts/accounts.csv` is its sample, eleven rows.
 - `references/talk-track-register.md`: today's state and the sentences you may say.
 - `references/crm-design.md`: tabs, stages and privacy rules for a spreadsheet CRM.
 - `references/revenue-metrics-and-forecast.md`: formulas and the stage-weighted forecast.

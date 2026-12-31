@@ -80,3 +80,22 @@ def test_replies_are_read_only_from_twenty_on():
     rc, out, _ = run(HEAD + "".join(rows))
     assert "came to you: 6 of 8 replied. Without it: 0 of 12." in out
     assert "can pay alone: 3 of 10 replied. Without it: 3 of 10. It does not help" in out and "Too few on one side" in out
+
+
+PROVEN = HEAD.strip() + ",site,problem_seen,trigger_seen,pays_seen\n"
+
+
+def test_a_yes_with_no_proof_is_unknown():
+    rc, out, _ = run(PROVEN + "A1,yes,yes,moved,2026-04-01,yes,no,yes,,,a.example,I think so,,\n")
+    assert rc == 0 and "(0 of 10 places)" in out and "A1: problem_seen, trigger_seen, pays_seen" in out
+    assert "A1  4 points now, up to 9: do they have the problem today?" in out
+    rc, out, _ = run(PROVEN + 'A1,yes,yes,moved,2026-04-01,yes,no,yes,,,a.example,"their mail 2026-03-30",https://a.example/news,call 2026-03-30\n')
+    assert rc == 0 and "1. A1  12 points" in out and "NO PROOF" not in out
+    assert "NO PROOF COLUMNS" in run(HEAD + "A1,yes,yes,,,yes,no,yes,,\n")[1]
+
+
+def test_the_search_for_the_open_question():
+    row = PROVEN + "A1,yes,unknown,,,yes,no,yes,,,https://www.a.example/start,,,call 2026-03-30\n"
+    out = run(row, "--words", 'monthly report, "spreadsheet"')[1]
+    assert 'search: site:a.example ("monthly report" OR "spreadsheet")' in out
+    assert "search:" not in run(row)[1]

@@ -11,7 +11,7 @@
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
-<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.5.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/chief-revenue-officer-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
+<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.6.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/chief-revenue-officer-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
@@ -23,18 +23,22 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 ## What it does
 
-**Which ten accounts do you write to this week?** Put them in a table with five yes-or-no signals and run one file:
+**Which ten accounts do you write to this week?** It looks up five signals, writes the link beside each yes and runs one file:
 
 ```text
-$ python3 scripts/first_accounts.py scripts/accounts.csv --today 2026-04-03
+$ python3 scripts/first_accounts.py scripts/accounts.csv --today 2026-04-03 --words "monthly report, spreadsheet"
 WRITE TO THESE THIS WEEK (3 of 10 places)
   1. AG-01  12 points: came to you, opened a second office 14 days ago, has the problem, can pay alone
 ...
 ANSWER ONE QUESTION FIRST (they may belong in the list)
-     AG-05  6 points now, up to 10: can this person pay without asking anybody?
+     AG-07  7 points now, up to 10: do they have the problem today?
+            search: site:ag-seven.example ("monthly report" OR "spreadsheet")
+...
+A YES WITH NO PROOF, counted as unknown. Add the link or the day you saw it
+     AG-11: problem_seen
 ```
 
-It tells you which single fact to look up, leaves places empty when nobody deserves them and after 20 contacts shows
+A guess never gets a place in the list, whether it is yours or the AI's. It prints the search for the one fact that is missing, leaves places empty when nobody deserves them and after 20 contacts shows
 which signals went with a reply in your own list. Run it inside `skills/chief-revenue-officer-agent/`.
 
 <h3>No forecast until there is data</h3>

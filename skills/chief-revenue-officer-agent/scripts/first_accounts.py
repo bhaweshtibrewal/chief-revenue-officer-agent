@@ -4,7 +4,10 @@
 usage: first_accounts.py accounts.csv [--today YYYY-MM-DD] [--dates dmy|mdy] [--week 10] [--cut 7]
 
 Columns that must be there: id, came_to_us, has_problem, trigger_on, pays_alone, warm_route, may_contact
-Columns that help: trigger (what happened), contacted_on, replied (yes/no)
+Columns that help: trigger (what happened), contacted_on, replied (yes/no), site (their domain, for the searches)
+Columns for the proof: problem_seen, trigger_seen, pays_seen. A link, or where and when ("their mail 2026-03-02").
+           With such a column in the file, a yes with nothing in it counts as unknown and is named.
+--words    "monthly report, spreadsheet": how people write about the problem. Prints the search that answers an open question
 
 Write yes, no or unknown (empty is unknown). trigger_on and contacted_on are dates. may_contact is yes, ask or no.
 id is an account id, never a person's name or an email address.
@@ -25,6 +28,10 @@ NEED = ("id", "came_to_us", "has_problem", "trigger_on", "pays_alone", "warm_rou
 POINTS = {"came_to_us": 4, "has_problem": 3, "trigger": 3, "pays_alone": 2, "warm_route": 2}
 WORDS = {"came_to_us": "came to you", "has_problem": "has the problem", "trigger": "something just happened", "pays_alone": "can pay alone", "warm_route": "somebody can introduce you"}
 ASK = {"has_problem": "do they have the problem today?", "pays_alone": "can this person pay without asking anybody?", "warm_route": "do you know somebody who knows them?", "came_to_us": "did they come to you?"}
+
+
+SEEN = {"has_problem": "problem_seen", "trigger": "trigger_seen", "pays_alone": "pays_seen"}
+PROOF = re.compile(r"https?://\S+\.\S+|\b\d{4}-\d{2}-\d{2}\b")
 
 
 class BadRow(Exception):
@@ -61,6 +68,11 @@ def date(text, col, order=None):
 def read(row, today, order=None):
     sig = {k: choice(row, k, ("yes", "no", "unknown"), "unknown") for k in ("came_to_us", "has_problem", "pays_alone", "warm_route")}
     may = choice(row, "may_contact", ("yes", "ask", "no"), "ask")
+    # A yes nobody can point at is a guess, so it counts as unknown.
+    bare = [k for k, c in SEEN.items() if c in row and (sig[k] == "yes" if k in sig else (row["trigger_on"] or "").strip()) and not PROOF.search(row[c] or "")]
+    for k in bare:
+        if k in sig:
+            sig[k] = "unknown"
     when, sent = date(row["trigger_on"], "trigger_on", order), date(row.get("contacted_on"), "contacted_on", order)
     if (when and when > today) or (sent and sent > today):
         raise BadRow("a date is in the future")
@@ -68,11 +80,23 @@ def read(row, today, order=None):
     if replied == "yes" and not sent:
         raise BadRow("replied is yes but contacted_on is empty")
     # A trigger is judged by its age on the day you wrote, so an old contact keeps the score it had then.
-    age = ((sent or today) - when).days if when and when <= (sent or today) else None
+    age = ((sent or today) - when).days if when and when <= (sent or today) and "trigger" not in bare else None
     pts = {k: POINTS[k] * (v == "yes") for k, v in sig.items()}
     pts["trigger"] = 0 if age is None else 3 if age <= 30 else 1 if age <= 90 else 0
     return {"id": row["id"].strip(), "sig": sig, "pts": pts, "total": sum(pts.values()), "age": age, "what": " ".join((row.get("trigger") or "").split()),
-            "may": may, "sent": sent, "replied": replied == "yes"}
+            "may": may, "bare": bare, "site": re.sub(r"^https?://(www\.)?|/.*$", "", (row.get("site") or "").strip().lower()), "sent": sent, "replied": replied == "yes"}
+
+
+def search(a, q, words):
+    """The search to paste for one open question. Google reads site: and quotes; no spaces after site:."""
+    any_of = " OR ".join(f'"{w}"' for w in words)
+    if not a["site"]:
+        return None
+    if q == "has_problem" and words:
+        return f"site:{a['site']} ({any_of})"
+    if q == "pays_alone":
+        return f"site:{a['site']} (team OR about OR founder)"
+    return None
 
 
 def why(a):
@@ -108,6 +132,7 @@ def main(argv=None):
     ap.add_argument("--dates", choices=("dmy", "mdy"))
     ap.add_argument("--week", type=int, default=10)
     ap.add_argument("--cut", type=int, default=7)
+    ap.add_argument("--words", default="")
     a = ap.parse_args(argv)
     try:
         today = date(a.today, "--today", a.dates) or dt.date.today()
@@ -149,6 +174,7 @@ def main(argv=None):
         best = x["total"] + sum(POINTS[k] for k in open_q)
         if open_q and best >= a.cut:
             ask.append((-best, x, open_q[0], best))
+    words = [w.strip() for w in a.words.replace('"', "").split(",") if w.strip()]
     print(f"WRITE TO THESE THIS WEEK ({min(len(ready), a.week)} of {a.week} places)")
     for i, x in enumerate(ready[:a.week], 1):
         print(f"{i:>3}. {x['id']}  {x['total']} points: {why(x)}" + (". Check first that you may contact them" if x["may"] == "ask" else ""))
@@ -158,6 +184,9 @@ def main(argv=None):
         print("\nANSWER ONE QUESTION FIRST (they may belong in the list)")
         for _, x, q, best in sorted(ask, key=lambda t: (t[0], t[1]["id"])):
             print(f"     {x['id']}  {x['total']} points now, up to {best}: {ASK[q]}")
+            line = search(x, q, words)
+            if line:
+                print(f"            search: {line}")
     asked = {t[1]["id"] for t in ask}
     rest = [x for x in todo if x not in ready and x["id"] not in asked]
     for title, items in (("LATER, over this week's places", ready[a.week:]), ("NOT NOW, under the cut-off with nothing left to find out", rest)):
@@ -166,6 +195,13 @@ def main(argv=None):
     out = [x["id"] for x in accounts if not x["sent"] and (x["may"] == "no" or x["sig"]["has_problem"] == "no")]
     if out:
         print("\nLEFT OUT, no problem to solve or no permission\n     " + ", ".join(out))
+    bare = [x for x in accounts if x["bare"] and not x["sent"]]
+    if bare:
+        print("\nA YES WITH NO PROOF, counted as unknown. Add the link or the day you saw it")
+        for x in bare:
+            print(f"     {x['id']}: " + ", ".join(SEEN[k] for k in x["bare"]))
+    elif not any(c in head for c in SEEN.values()):
+        print("\nNO PROOF COLUMNS. Every yes above is taken on trust. Add problem_seen, trigger_seen and pays_seen")
     print("\nWHAT YOUR OWN REPLIES SAY")
     print("\n".join(learn(accounts, today)))
     if skipped:

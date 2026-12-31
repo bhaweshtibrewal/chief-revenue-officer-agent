@@ -25,7 +25,8 @@ personal data outside the CRM.
 ## Workflow
 
 1. Give the first result from what was pasted (a list of leads, deals or drafts) before any question.
-2. Leads: fill the five signals, unknown where nobody has looked, then run `first_accounts.py`. Keep its order.
+2. Leads: fill the five signals with the searches in `references/first-accounts.md`, a link beside each yes, unknown where
+   nobody has looked. Then run `first_accounts.py`. Keep its order.
 3. Fewer accounts over the cut-off than places: leave the places empty.
 4. Check and date what is true today, and keep one list of sentences that may be said (`references/talk-track-register.md`).
 5. Check every sales text in the order given in `SKILL.md`. Send it back once with the failing line and the rule.

@@ -2,6 +2,13 @@
 
 All notable changes to Chief Revenue Officer are listed here. Versions follow semantic versioning.
 
+## v0.6.0
+
+- New: a yes needs a place. With the columns `problem_seen`, `trigger_seen` and `pays_seen`, `first_accounts.py` counts a yes without a link or a day as unknown and names it, so a guess never gets a place in the list.
+- New: `--words` and a `site` column print the search to paste for each open question.
+- `references/first-accounts.md` says for each signal where to look first, what to search and when it is a no, with a rule of thumb for who can pay alone at your price.
+- Files without the new columns work as before, with a line that says each yes is taken on trust.
+
 ## v0.5.0
 
 - New: `scripts/first_accounts.py` ranks a list of accounts by five signals, names the one fact to look up where it would
