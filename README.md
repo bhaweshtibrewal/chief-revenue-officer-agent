@@ -19,27 +19,9 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 </div>
 
-**Chief Revenue Officer Agent** is a free, open-source AI agent skill. It plans revenue motions and a privacy-safe CRM, keeps a sourced talk track register and reviews sales and support work without ever quoting a price. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
+**Chief Revenue Officer Agent** is a free, open-source AI agent skill. It ranks the accounts to write to this week and counts a yes without a link or a day as unknown. It also plans revenue motions and a privacy-safe CRM, keeps a sourced talk track register and reviews sales and support work without ever quoting a price. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
 ## What it does
-
-**Which ten accounts do you write to this week?** It looks up five signals, writes the link beside each yes and runs one file:
-
-```text
-$ python3 scripts/first_accounts.py scripts/accounts.csv --today 2026-04-03 --words "monthly report, spreadsheet"
-WRITE TO THESE THIS WEEK (3 of 10 places)
-  1. AG-01  12 points: came to you, opened a second office 14 days ago, has the problem, can pay alone
-...
-ANSWER ONE QUESTION FIRST (they may belong in the list)
-     AG-07  7 points now, up to 10: do they have the problem today?
-            search: site:ag-seven.example ("monthly report" OR "spreadsheet")
-...
-A YES WITH NO PROOF, counted as unknown. Add the link or the day you saw it
-     AG-11: problem_seen
-```
-
-A guess never gets a place in the list, whether it is yours or the AI's. It prints the search for the one fact that is missing, leaves places empty when nobody deserves them and after 20 contacts shows
-which signals went with a reply in your own list. Run it inside `skills/chief-revenue-officer-agent/`.
 
 <h3>No forecast until there is data</h3>
 
@@ -69,6 +51,24 @@ Every change in the forecast names the deal and the reason behind it.
 
 <details>
 <summary><b>Everything it does, in full</b></summary>
+
+**Which ten accounts do you write to this week?** It looks up five signals, writes the link beside each yes and runs one file:
+
+```text
+$ python3 scripts/first_accounts.py scripts/accounts.csv --today 2026-04-03 --words "monthly report, spreadsheet"
+WRITE TO THESE THIS WEEK (3 of 10 places)
+  1. AG-01  12 points: came to you, opened a second office 14 days ago, has the problem, can pay alone
+...
+ANSWER ONE QUESTION FIRST (they may belong in the list)
+     AG-07  7 points now, up to 10: do they have the problem today?
+            search: site:ag-seven.example ("monthly report" OR "spreadsheet")
+...
+A YES WITH NO PROOF, counted as unknown. Add the link or the day you saw it
+     AG-11: problem_seen
+```
+
+A guess never gets a place in the list, whether it is yours or the AI's. It prints the search for the one fact that is missing, leaves places empty when nobody deserves them and after 20 contacts shows
+which signals went with a reply in your own list. Run it inside `skills/chief-revenue-officer-agent/`.
 
 The Chief Revenue Officer agent runs revenue for a founder with no sales team, and for a small team too.
 
@@ -207,7 +207,7 @@ mkdir -p ~/.agents/skills && cp -R chief-revenue-officer-agent/skills/chief-reve
 
 ### What is Chief Revenue Officer Agent?
 
-Chief Revenue Officer Agent is a free, open-source AI agent skill published as part of Bhawesh Tibrewal's AI Crew. It plans revenue motions and a privacy-safe CRM, keeps a sourced talk track register and reviews sales and support work without ever quoting a price.
+Chief Revenue Officer Agent is a free, open-source AI agent skill published as part of Bhawesh Tibrewal's AI Crew. It ranks the accounts to write to this week and counts a yes without a link or a day as unknown. It also plans revenue motions and a privacy-safe CRM, keeps a sourced talk track register and reviews sales and support work without ever quoting a price.
 
 ### Is Chief Revenue Officer Agent a Claude skill?
 
