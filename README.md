@@ -2,12 +2,12 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">
-  <img src="assets/header-light.png" alt="Chief Revenue Officer Agent: Revenue motions, a privacy-safe CRM and a sourced talk track. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
+  <img src="assets/header-light.png" alt="Chief Revenue Officer Agent: Know which accounts to write to this week, with a link or a day behind every yes. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
 </picture>
 
 # Chief Revenue Officer Agent: AI CRO agent
 
-<h3>Stop sales promising an integration your product does not have yet.</h3>
+<h3>Know which accounts to write to this week, with a link or a day behind every yes.</h3>
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
@@ -15,7 +15,7 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
-<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="From the worked example: a sales draft claims it connects to every ad platform and is sent back with the register row that lists one integration." width="100%"></picture></p>
+<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="A captured run of first_accounts.py on invented accounts: three are worth a message this week, seven places stay empty, three need one answer first." width="100%"></picture></p>
 
 </div>
 
@@ -23,27 +23,27 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 ## What it does
 
+<h3>A guess is not a yes</h3>
+
+<img align="right" src="assets/row-1.svg" alt="A guess is not a yes: a captured run" width="470">
+
+A yes without a link or a day counts as unknown, whether it is yours or the AI's.
+
+<br clear="all">
+
+<h3>A first line for each reason</h3>
+
+<img align="right" src="assets/row-2.svg" alt="A first line for each reason: quoted from the worked example" width="470">
+
+It starts from what you know about them, not from your product.
+
+<br clear="all">
+
 <h3>No forecast until there is data</h3>
 
-<img align="right" src="assets/row-1.svg" alt="No forecast until there is data: quoted from the worked example" width="470">
+<img align="right" src="assets/row-3.svg" alt="No forecast until there is data: quoted from the worked example" width="470">
 
 In month one it tracks weekly activity instead of inventing a revenue target.
-
-<br clear="all">
-
-<h3>Rates from your own closed deals</h3>
-
-<img align="right" src="assets/row-2.svg" alt="Rates from your own closed deals: quoted from the worked example" width="470">
-
-After 14 closed deals it works out a win rate and stage chances, and only then turns the forecast on.
-
-<br clear="all">
-
-<h3>A weekly line that says why it moved</h3>
-
-<img align="right" src="assets/row-3.svg" alt="A weekly line that says why it moved: quoted from the worked example" width="470">
-
-Every change in the forecast names the deal and the reason behind it.
 
 <br clear="all">
 
@@ -83,6 +83,21 @@ The Chief Revenue Officer agent runs revenue for a founder with no sales team, a
 9. **Weekly review.** Conversion by stage against the last four weeks, the forecast move with its why, support clocks and feedback.
 
 It writes Markdown files in your project. It never sends a message or quotes a price.
+
+</details>
+
+<details>
+<summary><b>Repeat the runs on this page</b></summary>
+
+Every terminal on this page is a captured run of the files in this repo. Nothing in it was edited, long lines are only
+wrapped. To repeat them:
+
+```bash
+git clone https://github.com/bhaweshtibrewal/chief-revenue-officer-agent
+cd chief-revenue-officer-agent/skills/chief-revenue-officer-agent
+python3 scripts/first_accounts.py scripts/accounts.csv --today 2026-04-03 --words "monthly report, spreadsheet" | head -14
+python3 scripts/first_accounts.py scripts/accounts.csv --today 2026-04-03 | grep -A 1 "NO PROOF"
+```
 
 </details>
 
