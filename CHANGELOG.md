@@ -2,6 +2,12 @@
 
 All notable changes to Chief Revenue Officer are listed here. Versions follow semantic versioning.
 
+## v0.6.1
+
+- The page has a new title: "Chief Revenue Officer: spend your week on the accounts that are worth it". What it runs in stands in the first line under it.
+- New part "Make this agent better": how to report a wrong answer or change the text in the browser, without a terminal.
+- `tools/check_repo.py` is the crew's current copy.
+
 ## v0.6.0
 
 - New: a yes needs a place. With the columns `problem_seen`, `trigger_seen` and `pays_seen`, `first_accounts.py` counts a yes without a link or a day as unknown and names it, so a guess never gets a place in the list.
