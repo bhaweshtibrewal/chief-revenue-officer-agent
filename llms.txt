@@ -1,6 +1,6 @@
 # Chief Revenue Officer Agent
 
-> Chief Revenue Officer Agent: AI CRO agent, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It plans who to sell to first and through which motion, designs a privacy-safe CRM, keeps a sourced list of what sales and support may say, routes price requests to the owner and runs the weekly revenue. Free under Apache-2.0.
+> Chief Revenue Officer Agent: AI CRO agent, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. Know which accounts to write to this week, with a link or a day behind every yes. Scores your first 50 accounts, keeps a sourced list of what you may say and starts the forecast only when real deal data exists. Free under Apache-2.0.
 
 Chief Revenue Officer Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/chief-revenue-officer-agent. Apache-2.0. See NOTICE.
