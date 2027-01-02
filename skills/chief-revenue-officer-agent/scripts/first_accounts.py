@@ -21,6 +21,7 @@ Exit 0: every row was read. Exit 1: the file cannot be used. Exit 2: some rows w
 import argparse
 import csv
 import datetime as dt
+import io
 import re
 import sys
 
@@ -138,10 +139,13 @@ def main(argv=None):
         today = date(a.today, "--today", a.dates) or dt.date.today()
         if a.week < 1 or not 1 <= a.cut <= 14:
             raise BadRow("--week must be 1 or more and --cut 1 to 14")
-        with open(a.file, encoding="utf-8-sig", newline="") as fh:
-            reader = csv.DictReader(fh)
-            reader.fieldnames = head = [h.strip().lower() for h in reader.fieldnames or []]
-            rows = [(reader.line_num, r) for r in reader if any((v or "").strip() for v in r.values() if isinstance(v, str))]
+        with open(a.file, "rb") as fh:
+            raw = fh.read()
+        text = raw.decode("utf-16" if raw[:2] in (b"\xff\xfe", b"\xfe\xff") else "utf-8-sig")
+        first = (text.lstrip("\r\n").splitlines() or [""])[0]
+        reader = csv.DictReader(io.StringIO(text, newline=""), delimiter=max(",;\t", key=first.count))
+        reader.fieldnames = head = [h.strip().lower() for h in reader.fieldnames or []]
+        rows = [(reader.line_num, r) for r in reader if any((v or "").strip() for v in r.values() if isinstance(v, str))]
     except (OSError, UnicodeDecodeError, csv.Error, BadRow) as e:
         print(f"first_accounts: cannot start: {e if isinstance(e, BadRow) else e.__class__.__name__ + ' while reading the file'}", file=sys.stderr)
         return 1

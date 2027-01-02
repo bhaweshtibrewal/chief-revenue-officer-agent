@@ -2,6 +2,10 @@
 
 All notable changes to Chief Revenue Officer are listed here. Versions follow semantic versioning.
 
+## v0.6.3
+
+- `first_accounts.py` reads a file with semicolons or tabs and a file saved as UTF-16, the way many spreadsheets save it. Before, it said that every column was missing or that the file could not be read.
+
 ## v0.6.2
 
 - The public text no longer names specific AI tools: it says any AI assistant or agent.

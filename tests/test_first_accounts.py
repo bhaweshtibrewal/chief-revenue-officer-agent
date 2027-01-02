@@ -99,3 +99,15 @@ def test_the_search_for_the_open_question():
     out = run(row, "--words", 'monthly report, "spreadsheet"')[1]
     assert 'search: site:a.example ("monthly report" OR "spreadsheet")' in out
     assert "search:" not in run(row)[1]
+
+
+def test_a_file_as_spreadsheets_save_it():
+    row = HEAD + 'A1,yes,yes,"moved, then hired",2026-04-01,yes,no,yes,,\n'
+    for text in (row.replace('"moved, then hired"', "moved").replace(",", ";"), row.replace('"moved, then hired"', "moved").replace(",", "\t"), row):
+        for code in ("utf-8", "utf-8-sig", "utf-16"):
+            out = io.StringIO()
+            with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+                p = pathlib.Path(tmp, "a.csv")
+                p.write_bytes(text.encode(code))
+                rc = f.main([str(p), "--today", "2026-04-03"])
+            assert rc == 0 and "1. A1  12 points" in out.getvalue(), (code, text, out.getvalue())
