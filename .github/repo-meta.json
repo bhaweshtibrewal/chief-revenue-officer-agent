@@ -1,5 +1,5 @@
 {
-  "description": "Chief Revenue Officer Agent: AI CRO agent, a free, open-source AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It plans who to sell to first and through which motion, designs a privacy-safe CRM, keeps a sourced list of what sales and support may say. Apache-2.0.",
+  "description": "Chief Revenue Officer Agent: AI CRO agent, a free, open-source AI agent skill for any AI assistant or agent. It plans who to sell to first and through which motion, designs a privacy-safe CRM, keeps a sourced list of what sales and support may say. Apache-2.0.",
   "homepage": "https://bhaweshtibrewal.com/ai-agents/chief-revenue-officer-agent/",
   "topics": [
     "cro",
@@ -12,16 +12,13 @@
     "talk-track",
     "privacy",
     "agent-skills",
-    "claude-skills",
-    "claude-code-skill",
     "open-source",
-    "codex-skills",
-    "chatgpt-skills",
-    "gemini-skills",
-    "cursor-skills",
-    "copilot-skills",
     "ai-agent-skills",
-    "xtarvrse"
+    "xtarvrse",
+    "ai-assistant",
+    "agent-skill",
+    "skill-md",
+    "ai-coding-agent"
   ],
   "social_preview": "assets/social-preview.png"
 }
